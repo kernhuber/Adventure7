@@ -587,6 +587,10 @@ class CommandEngineMixin:
                         # Hat ein NPC-Zug das Spiel beendet (z.B. der zu Stein erstarrte
                         # Zombie)? Dann nach dem Senden der NPC-Aktionen ein Game-Over melden
                         # (Flag, ausgewertet in handle_command).
+                        # Auch ein Zombie-Biss kann den Spieler verdursten lassen: der Biss senkt den
+                        # Zähler erst in den NPC-Zügen, NACH evaluate_thirst. Hier nachprüfen.
+                        if not game.game_over and player.thirst_counter <= 0:
+                            game.game_over = True
                         session["npc_game_over"] = bool(game.game_over and not was_over)
 
                     return result

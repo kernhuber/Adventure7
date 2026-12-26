@@ -162,7 +162,9 @@ class GameTurnMixin:
     def evaluate_thirst(self, player) -> str:
         """After an action, return the thirst warning for the player's current level
         and set game_over if they have run out of water. Returns "" if no message."""
-        if player.thirst_counter == 0:
+        # <= 0 (nicht == 0): Der Zombie-Biss kann den Zähler zwischen zwei Prüfungen auf 0
+        # drücken; im nächsten Zug stünde er sonst bei -1 und das Verdursten würde nie erkannt.
+        if player.thirst_counter <= 0:
             self.game_over = True
             return "***Leider bist du verdurstet!***"
         elif player.thirst_counter == 20:
