@@ -529,6 +529,7 @@ class CommandEngineMixin:
                             return " --- Die Zahl ist falsch. ---"
 
                     # Echte Game-Engine - Aktion ZUERST ausführen (z.B. Trinken setzt thirst_counter zurück)
+                    result = ""  # bleibt leer, wenn das Spiel schon vorbei ist (z.B. 'quit' nach Game Over)
                     if not game.game_over:
                         if func_name in ["interaktion", "interagiere", "interagieren"]:
                             who = player.name
