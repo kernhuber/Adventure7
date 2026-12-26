@@ -952,6 +952,9 @@ class GeminiInterface:
                         dprint(dl.LLM, f"Markdown-Fences entfernt, bereinigter Text: {raw_text[:200]}")
                     try:
                         commands = json.loads(raw_text)
+                        if isinstance(commands, dict) and "function_call" in commands:
+                            # Einzelner Befehl statt Array: einfach in eine Liste verpacken
+                            commands = [commands]
                         if isinstance(commands, list):
                             return commands
                     except json.JSONDecodeError as je:
