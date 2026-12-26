@@ -502,7 +502,10 @@ Am Ort sind folgende Objekte zu sehen:"""
             else:
                 retstr = retstr + f"{obj_here.examine}"
         else:
-            retstr = f'{self.objects[what_found].callnames[0].capitalize()} - sowas gibt es hier nicht!'
+            # what_found kann eine vom LLM erfundene ID oder eine Orts-ID sein -> kein KeyError
+            known = self.objects.get(what_found)
+            name = known.callnames[0].capitalize() if known else what
+            retstr = f'{name} - sowas gibt es hier nicht!'
         return retstr
 
     def verb_llm(self, pl:PlayerState, session_id):
