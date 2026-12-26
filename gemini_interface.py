@@ -934,8 +934,9 @@ class GeminiInterface:
                         args_str = python_api_match.group(2)
                         # Parse keyword arguments like: arg1="val1", arg2="val2"
                         parsed_args = {}
-                        for kwarg_match in re.finditer(r'(\w+)\s*=\s*"([^"]*)"', args_str):
-                            parsed_args[kwarg_match.group(1)] = kwarg_match.group(2)
+                        # Gemini nimmt mal doppelte, mal einfache Anführungszeichen
+                        for kwarg_match in re.finditer(r'''(\w+)\s*=\s*(?:"([^"]*)"|'([^']*)')''', args_str):
+                            parsed_args[kwarg_match.group(1)] = kwarg_match.group(2) if kwarg_match.group(2) is not None else kwarg_match.group(3)
                         dprint(dl.LLM, f"⚠️ Python-style Gemini response detected, extracted: {func_name}({parsed_args})")
                         return [{"function_call": {"name": func_name, "args": parsed_args}}]
 
